@@ -20,21 +20,21 @@ export default function Home() {
       </main>
 
       <div className={styles.featuresGrid}>
-        <div className={`glass ${styles.featureCard}`}>
+        <Link href="/features/premium-quality" className={`glass ${styles.featureCard}`} style={{ textDecoration: 'none' }}>
           <div className={styles.featureIcon}>✨</div>
           <h3 className={styles.featureTitle}>Premium Quality</h3>
           <p className={styles.featureDesc}>Hand-picked items that meet our highest standards of quality.</p>
-        </div>
-        <div className={`glass ${styles.featureCard}`}>
+        </Link>
+        <Link href="/features/fast-delivery" className={`glass ${styles.featureCard}`} style={{ textDecoration: 'none' }}>
           <div className={styles.featureIcon}>🚀</div>
           <h3 className={styles.featureTitle}>Fast Delivery</h3>
           <p className={styles.featureDesc}>Get your products delivered to your door in record time.</p>
-        </div>
-        <div className={`glass ${styles.featureCard}`}>
+        </Link>
+        <Link href="/features/secure-checkout" className={`glass ${styles.featureCard}`} style={{ textDecoration: 'none' }}>
           <div className={styles.featureIcon}>🛡️</div>
           <h3 className={styles.featureTitle}>Secure Checkout</h3>
           <p className={styles.featureDesc}>Your payments are safe and encrypted for your peace of mind.</p>
-        </div>
+        </Link>
       </div>
     </div>
   );

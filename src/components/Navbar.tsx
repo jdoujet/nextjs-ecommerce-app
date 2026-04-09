@@ -10,7 +10,7 @@ export default function Navbar() {
   const pathname = usePathname();
 
   return (
-    <nav className={`glass ${styles.navbar}`}>
+    <nav className={styles.navbar}>
       <div className={`container ${styles.navContent}`}>
         <Link href="/" className={styles.logo}>
           Kameleoon store demo

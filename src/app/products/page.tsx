@@ -3,23 +3,8 @@ import ProductCard from '@/components/ProductCard';
 import styles from './page.module.css';
 import { mockProducts } from '@/lib/mockData';
 
-const replaceImage = (p: Product) => ({
-  ...p,
-  image: p.image.includes('fakestoreapi.com') 
-    ? `https://placehold.co/600x600/1D342F/DAE995?text=Product+${p.id}` 
-    : p.image
-});
-
 async function getProducts(): Promise<Product[]> {
-  try {
-    const res = await fetch('https://fakestoreapi.com/products', { next: { revalidate: 3600 } });
-    if (res.ok) {
-      const data: Product[] = await res.json();
-      return data.map(replaceImage);
-    }
-  } catch (error) {
-    console.error('Fetch failed, using mock data', error);
-  }
+  // Use guaranteed mock data with matching images
   return mockProducts;
 }
 

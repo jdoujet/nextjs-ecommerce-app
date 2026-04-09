@@ -12,7 +12,7 @@
   --glass-border: rgba(255, 255, 255, 0.1);
   --glass-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
 
-  --font-sans: var(--font-geist-sans), 'Inter', sans-serif;
+  --font-sans: var(--font-jakarta), 'Plus Jakarta Sans', Arial, sans-serif;
   --font-mono: var(--font-geist-mono), 'Mono', monospace;
 }
 
