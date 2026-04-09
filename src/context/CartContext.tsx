@@ -23,7 +23,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setIsClient(true);
     const savedCart = localStorage.getItem('ecommerce_cart');
     if (savedCart) {
-      try { setCart(JSON.parse(savedCart)); } catch (e) {}
+      try { setCart(JSON.parse(savedCart)); } catch (e) { }
     }
   }, []);
 
@@ -40,9 +40,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setCart((prevCart) => {
       const existingItem = prevCart.find(item => item.product.id === product.id);
       if (existingItem) {
-        return prevCart.map(item => 
-          item.product.id === product.id 
-            ? { ...item, quantity: item.quantity + 1 } 
+        return prevCart.map(item =>
+          item.product.id === product.id
+            ? { ...item, quantity: item.quantity + 1 }
             : item
         );
       }
@@ -59,8 +59,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
       removeFromCart(productId);
       return;
     }
-    setCart((prevCart) => 
-      prevCart.map(item => 
+    setCart((prevCart) =>
+      prevCart.map(item =>
         item.product.id === productId ? { ...item, quantity } : item
       )
     );
