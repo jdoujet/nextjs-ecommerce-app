@@ -22,3 +22,15 @@
   gap: 2rem;
   padding-bottom: 4rem;
 }
+
+.gridVariation1 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 3rem;
+  padding-bottom: 4rem;
+  /* Add some modern styling wrapper logic if wanted, or just bigger cards with more space */
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.02);
+  padding: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}

@@ -7,9 +7,10 @@ import styles from './ProductCard.module.css';
 
 interface ProductCardProps {
   product: Product;
+  addToCartText?: string;
 }
 
-export default function ProductCard({ product }: ProductCardProps) {
+export default function ProductCard({ product, addToCartText = "Add to Cart" }: ProductCardProps) {
   const { addToCart } = useCart();
 
   const handleAddToCart = (e: React.MouseEvent) => {
@@ -36,8 +37,8 @@ export default function ProductCard({ product }: ProductCardProps) {
         </Link>
         <div className={styles.footer}>
           <span className={styles.price}>${product.price.toFixed(2)}</span>
-          <button onClick={handleAddToCart} className="btn btn-primary styles.addBtn">
-            Add to Cart
+          <button onClick={handleAddToCart} className={`btn btn-primary ${styles.addBtn}`}>
+            {addToCartText}
           </button>
         </div>
       </div>
