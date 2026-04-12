@@ -4,6 +4,7 @@ import AddToCartSection from '@/components/AddToCartSection';
 import styles from './page.module.css';
 import { notFound } from 'next/navigation';
 import { mockProducts } from '@/lib/mockData';
+import { getEcommerceVariables } from '@/lib/kameleoon';
 
 async function getProduct(id: string): Promise<Product | null> {
   // Use guaranteed mock data
@@ -15,6 +16,8 @@ export default async function ProductPage({ params }: { params: { id: string } }
   // Wait for the params to resolve if necessary in newest Next.js versions
   const { id } = await params;
   const product = await getProduct(id);
+
+  const { addToCartText } = await getEcommerceVariables();
 
   if (!product) {
     notFound();
@@ -65,7 +68,7 @@ export default async function ProductPage({ params }: { params: { id: string } }
           
           <div style={{ height: '1px', background: 'var(--glass-border)', margin: '1rem 0' }}></div>
 
-          <AddToCartSection product={product} />
+          <AddToCartSection product={product} addToCartText={addToCartText} />
         </div>
       </div>
     </div>

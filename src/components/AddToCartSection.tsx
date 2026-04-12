@@ -5,7 +5,13 @@ import { Product } from '@/types';
 import { useCart } from '@/context/CartContext';
 import QuantitySelector from './QuantitySelector';
 
-export default function AddToCartSection({ product }: { product: Product }) {
+export default function AddToCartSection({
+  product,
+  addToCartText = 'Add to Cart',
+}: {
+  product: Product;
+  addToCartText?: string;
+}) {
   const [quantity, setQuantity] = useState(1);
   const { addToCart } = useCart();
 
@@ -28,7 +34,7 @@ export default function AddToCartSection({ product }: { product: Product }) {
         className="btn btn-primary"
         style={{ width: '100%', fontSize: '1.25rem', padding: '1rem' }}
       >
-        Add to Cart - ${(product.price * quantity).toFixed(2)}
+        {addToCartText} - ${(product.price * quantity).toFixed(2)}
       </button>
     </div>
   );
